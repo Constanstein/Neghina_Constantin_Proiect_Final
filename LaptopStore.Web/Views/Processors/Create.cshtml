@@ -1,0 +1,21 @@
+﻿@model LaptopStore.Web.Models.Processor
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Adaugă Procesor</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label">Nume</label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Salvează" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Înapoi</a>
+            </div>
+        </form>
+    </div>
+</div>

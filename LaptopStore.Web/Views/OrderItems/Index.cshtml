@@ -1,0 +1,63 @@
+﻿@model IEnumerable<LaptopStore.Web.Models.OrderItem>
+@{
+    ViewData["Title"] = "Linii Comenzi";
+}
+
+<h1>Conținut Comenzi (Order Items)</h1>
+<p><a asp-action="Create" class="btn btn-primary">Adaugă Produs în Comandă</a></p>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th style="width: 20%;">Client</th>
+
+            <th class="text-center" style="width: 10%;">Order Ref.</th>
+
+            <th style="width: 40%;">Laptop (Model & Specs)</th>
+
+            <th style="width: 15%;">Pret comanda</th>
+
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="fw-bold text-primary">
+                    <i class="bi bi-person-circle"></i> @item.Order?.CustomerName
+                </td>
+
+                <td class="text-center">
+                    <span class="badge bg-secondary">Comanda #@item.OrderId</span>
+                </td>
+
+                <td>
+                    <strong>@item.Laptop?.Brand?.Name @item.Laptop?.Model</strong>
+                    <br />
+                    <small class="text-muted">
+                        Display: @item.Laptop?.Inches inch | RAM: @item.Laptop?.Ram GB
+                    </small>
+                </td>
+
+                <td class="fw-bold text-success">
+                    @{
+      
+                        var price = item.Laptop?.Price ?? 0;
+                        var total = price * item.Quantity;
+                    }
+                    @total.ToString("0.00") €
+
+                    <div style="font-size: 0.75em; color: #666; font-weight: normal;">
+                        (@item.Quantity buc. x @price €)
+                    </div>
+                </td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.OrderItemId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.OrderItemId" class="btn btn-danger btn-sm">X</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

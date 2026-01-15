@@ -1,0 +1,48 @@
+﻿@model IEnumerable<LaptopStore.Web.Models.Order>
+
+@{
+    ViewData["Title"] = "Comenzi";
+}
+
+<h1>Registru Comenzi (Orders)</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Adaugă Comandă Nouă</a>
+</p>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th class="text-center">Order ID</th>
+
+            <th>Nume Client</th>
+
+            <th>Adresă Livrare</th>
+
+            <th>Data / Ora</th>
+
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="text-center fw-bold">#@item.OrderId</td>
+
+                <td class="text-primary fw-bold">
+                    @item.CustomerName
+                </td>
+
+                <td>@item.Address</td>
+
+                <td>@item.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.OrderId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.OrderId" class="btn btn-sm btn-danger">Șterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

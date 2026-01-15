@@ -1,0 +1,48 @@
+﻿@model LaptopStore.Web.Models.LaptopPredictionViewModel
+
+@{
+    ViewData["Title"] = "Estimator Preț Laptop";
+}
+
+<h2>Estimator Preț (ML.NET)</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Index">
+            <div class="form-group mb-3">
+                <label class="control-label">Brand (ex: Apple, Dell)</label>
+                <input asp-for="Company" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Tip (ex: Ultrabook, Notebook, Gaming)</label>
+                <input asp-for="TypeName" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Diagonală (Inches)</label>
+                <input asp-for="Inches" type="number" step="0.1" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">RAM (GB)</label>
+                <input asp-for="Ram" type="number" class="form-control" required />
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Greutate (kg)</label>
+                <input asp-for="Weight" type="number" step="0.01" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Estimează Prețul</button>
+        </form>
+    </div>
+
+    <div class="col-md-6 offset-md-1">
+        @if (Model.PredictedPrice > 0)
+        {
+            <div class="alert alert-success mt-4">
+                <h4>Rezultat Estimare:</h4>
+                <p class="display-4">@Model.PredictedPrice.ToString("0.00") €</p>
+                <p>Prețul este calculat folosind un algoritm de Machine Learning (Regresie) bazat pe specificațiile introduse.</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,14 @@
+﻿@model LaptopStore.Web.Models.Processor
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h3>Sigur ștergi acest procesor?</h3>
+<div>
+    <h4>@Model.Name</h4>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ProcessorId" />
+        <input type="submit" value="Șterge" class="btn btn-danger" /> |
+        <a asp-action="Index">Înapoi</a>
+    </form>
+</div>

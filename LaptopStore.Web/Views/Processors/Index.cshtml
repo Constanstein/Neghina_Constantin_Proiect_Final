@@ -1,0 +1,28 @@
+﻿@model IEnumerable<LaptopStore.Web.Models.Processor>
+@{
+    ViewData["Title"] = "Procesoare";
+}
+
+<h1>Listă Procesoare</h1>
+<p><a asp-action="Create" class="btn btn-primary">Adaugă Procesor</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nume Procesor</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ProcessorId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.ProcessorId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

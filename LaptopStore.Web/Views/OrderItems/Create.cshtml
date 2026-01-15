@@ -1,0 +1,29 @@
+﻿@model LaptopStore.Web.Models.OrderItem
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Adaugă Linie Comandă</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div class="form-group mb-3">
+                <label class="control-label">Alege Comanda</label>
+                <select asp-for="OrderId" class="form-control" asp-items="ViewBag.OrderId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Alege Laptop</label>
+                <select asp-for="LaptopId" class="form-control" asp-items="ViewBag.LaptopId"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Quantity" class="control-label">Cantitate</label>
+                <input asp-for="Quantity" class="form-control" />
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Adaugă" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Înapoi</a>
+            </div>
+        </form>
+    </div>
+</div>

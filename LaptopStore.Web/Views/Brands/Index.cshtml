@@ -1,0 +1,35 @@
+﻿@model IEnumerable<LaptopStore.gRPC.BrandModel>
+
+@{
+    ViewData["Title"] = "Administrare Branduri (gRPC)";
+}
+
+<h2>Branduri (Gestionate prin gRPC)</h2>
+<p>
+    <a asp-action="Create" class="btn btn-primary">Adaugă Brand Nou</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nume</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var brand in Model)
+        {
+            <tr>
+                <td>@brand.Id</td>
+                <td>@brand.Name</td>
+                <td>
+                    <form asp-action="Delete" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@brand.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Sigur ștergi?');">Șterge</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

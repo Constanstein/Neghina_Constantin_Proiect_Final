@@ -1,0 +1,108 @@
+﻿@model IEnumerable<LaptopStore.Web.Models.Laptop>
+
+@{
+    ViewData["Title"] = "Catalog Laptopuri";
+}
+
+<h1>Catalog Laptopuri</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Adaugă Laptop Nou</a>
+</p>
+
+<div class="card mb-3 p-3 bg-light">
+    <form asp-action="Index" method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Brand</label>
+            <select name="brandId" class="form-control" asp-items="ViewBag.BrandId">
+                <option value="">-- Toate Brandurile --</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Procesor</label>
+            <select name="processorId" class="form-control" asp-items="ViewBag.ProcessorId">
+                <option value="">-- Toate Procesoarele --</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Filtrează</button>
+            <a asp-action="Index" class="btn btn-secondary">Reset</a>
+        </div>
+    </form>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Model)
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["RamSortParm"]"
+                   asp-route-brandId="@Context.Request.Query["brandId"]"
+                   asp-route-processorId="@Context.Request.Query["processorId"]">
+                    @Html.DisplayNameFor(model => model.Ram) (GB)
+                </a>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Storage)
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["InchesSortParm"]"
+                   asp-route-brandId="@Context.Request.Query["brandId"]"
+                   asp-route-processorId="@Context.Request.Query["processorId"]">
+                    @Html.DisplayNameFor(model => model.Inches)
+                </a>
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["PriceSortParm"]"
+                   asp-route-brandId="@Context.Request.Query["brandId"]"
+                   asp-route-processorId="@Context.Request.Query["processorId"]">
+                    @Html.DisplayNameFor(model => model.Price) (€)
+                </a>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gpu)
+            </th>
+            <th>Brand</th>
+            <th>Processor</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Model)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Ram)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Storage)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Inches)
+                </td>
+                <td class="fw-bold">
+                    @Html.DisplayFor(modelItem => item.Price) €
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Gpu)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Brand.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Processor.Name)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.LaptopId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.LaptopId" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.LaptopId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

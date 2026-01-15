@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+option csharp_namespace = "LaptopStore.gRPC";
+
+package brands;
+
+service BrandService {
+
+  rpc GetAllBrands (Empty) returns (BrandList);
+
+
+  rpc CreateBrand (BrandModel) returns (BrandModel);
+
+
+  rpc DeleteBrand (BrandIdRequest) returns (BoolReply);
+}
+
+
+message Empty {}
+
+message BrandModel {
+    int32 id = 1;
+    string name = 2;
+}
+
+message BrandList {
+    repeated BrandModel brands = 1;
+}
+
+message BrandIdRequest {
+    int32 id = 1;
+}
+
+message BoolReply {
+    bool success = 1;
+}

@@ -1,0 +1,20 @@
+﻿@model LaptopStore.Web.Models.OrderItem
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h3>Ștergi această linie din comandă?</h3>
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">Cantitate</dt>
+        <dd class="col-sm-10">@Model.Quantity</dd>
+        <dt class="col-sm-2">Client</dt>
+        <dd class="col-sm-10">@Model.Order?.CustomerName</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="OrderItemId" />
+        <input type="submit" value="Șterge" class="btn btn-danger" /> |
+        <a asp-action="Index">Înapoi</a>
+    </form>
+</div>
